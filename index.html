@@ -1,295 +1,442 @@
 <!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090d20">
-<title>Цвет и его влияние — образовательный проект</title>
+<html lang="ru" class="html theme-light">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="color-scheme" content="dark light" />
+		<title>Влияние цвета на восприятие информации</title>
 
-<style>
-:root{
- --bg:#f4f3ff;--surface:rgba(255,255,255,.82);--surface2:#fff;--text:#111b43;
- --muted:#59627f;--line:rgba(75,88,160,.17);--accent:#4855d9;--accent2:#8b5cf6;
- --shadow:0 16px 44px rgba(61,67,140,.10);--hero:#e7eaff;--chip:#edf0ff;
-}
-[data-theme="dark"]{
- --bg:#080d20;--surface:rgba(18,27,59,.88);--surface2:#111a38;--text:#f1f3ff;
- --muted:#b4bddb;--line:rgba(150,165,255,.19);--accent:#67c9ff;--accent2:#bd79ff;
- --shadow:0 18px 48px rgba(0,0,0,.26);--hero:#101a3c;--chip:#1b2850;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:88px}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.58 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;transition:background .25s,color .25s;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:
- radial-gradient(ellipse at 85% 12%,rgba(80,153,255,.17),transparent 30%),
- radial-gradient(ellipse at 12% 45%,rgba(172,105,255,.13),transparent 27%),
- radial-gradient(ellipse at 82% 83%,rgba(255,135,177,.12),transparent 25%)}
-[data-theme="dark"] body:before{background:radial-gradient(ellipse at 85% 12%,rgba(0,160,255,.17),transparent 30%),radial-gradient(ellipse at 12% 45%,rgba(156,55,255,.15),transparent 27%),radial-gradient(ellipse at 82% 83%,rgba(255,93,145,.10),transparent 25%)}
-a{color:inherit;text-decoration:none}
-button{font:inherit;cursor:pointer}
-.wrap{width:min(1160px,calc(100% - 44px));margin:auto}
-header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
-.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}
-.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.03em}
-.brand svg{width:55px;height:42px}
-.links{display:flex;align-items:center;gap:clamp(12px,2.4vw,30px);font-size:14px;color:var(--muted)}
-.links a:hover{color:var(--accent)}
-.nav-actions{display:flex;align-items:center;gap:10px}
-.pill,.theme,.iconbtn{border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--text);padding:10px 15px}
-.pill:hover,.theme:hover{border-color:var(--accent)}
-.theme{font-size:13px}
-.menu{display:none}
-.hero{position:relative;overflow:hidden;padding:74px 0 70px;background:linear-gradient(112deg,var(--hero),transparent 70%);border-radius:0 0 42px 42px}
-.hero:after{content:"";position:absolute;width:62vw;height:260px;right:-7vw;bottom:2px;border-radius:50%;border:1px solid rgba(126,122,255,.25);transform:rotate(-8deg);box-shadow:0 -25px 0 -24px rgba(60,150,255,.4),0 -55px 0 -54px rgba(232,100,188,.3);pointer-events:none}
-.hero-grid{display:grid;grid-template-columns:1fr .9fr;gap:36px;align-items:center;position:relative;z-index:1}
-h1{font-size:clamp(42px,6vw,72px);line-height:1.04;letter-spacing:-.055em;margin:0 0 22px;max-width:650px}
-.rainbow{background:linear-gradient(95deg,#ff4b59,#ff9e38,#f4d43d,#29c77b,#22a7ff,#8b5cf6,#e35cb9);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:18px;color:var(--muted);max-width:540px}
-.primary{display:inline-flex;align-items:center;gap:12px;margin-top:18px;padding:13px 22px;border:0;border-radius:999px;color:white;font-weight:700;background:linear-gradient(100deg,#6254e8,#238de9);box-shadow:0 9px 24px rgba(70,91,220,.25)}
-.hero-art{min-height:290px;display:grid;place-items:center;position:relative}
-.hero-art:before{content:"";position:absolute;inset:8% 0;border-radius:48% 52% 56% 44%;background:linear-gradient(120deg,rgba(0,198,255,.23),rgba(176,85,255,.22),rgba(255,160,73,.18));filter:blur(2px)}
-.eye{width:min(100%,480px);position:relative;filter:drop-shadow(0 16px 20px rgba(40,55,130,.18))}
-.section{padding:62px 0}
-.section-head{display:flex;align-items:center;gap:14px;margin-bottom:24px}
-.section-head:before{content:"";width:5px;height:29px;border-radius:8px;background:linear-gradient(#ff79c7,#6a6cff,#4dcfff)}
-h2{font-size:clamp(26px,3vw,36px);line-height:1.15;letter-spacing:-.035em;margin:0}
-h3{margin:0 0 12px;font-size:19px;line-height:1.3}
-p{margin:0 0 13px}
-.muted{color:var(--muted)}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:25px;padding:25px;box-shadow:var(--shadow);backdrop-filter:blur(12px)}
-.info-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:22px;align-items:center}
-color-wheel{display:block}
-.info-art{width:100%;height:230px;border-radius:20px;object-fit:cover}
-.accordion{margin-top:16px}
-.reveal{display:none;margin-top:15px;padding:16px 18px;border-radius:16px;background:var(--chip);color:var(--text)}
-.reveal.open{display:block;animation:appear .25s ease}
-@keyframes appear{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
-.btn-outline{border:1px solid var(--accent);color:var(--text);background:transparent;border-radius:999px;padding:10px 17px;font-weight:650}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.chartbox{min-height:275px}
-.chartbox img{max-width:100%;height:auto}
-.bar-chart{display:flex;align-items:end;gap:clamp(8px,2vw,22px);height:170px;padding:15px 10px 0;border-bottom:1px solid var(--line)}
-.bar{flex:1;min-width:0;text-align:center;display:flex;flex-direction:column;justify-content:end;align-items:center;height:100%;gap:7px;font-size:12px}
-.bar i{display:block;width:min(56px,75%);height:var(--h);min-height:5px;border-radius:9px 9px 2px 2px;background:var(--c);box-shadow:0 4px 16px color-mix(in srgb,var(--c) 28%,transparent)}
-.bar b{font-size:13px}
-.legend{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:15px;color:var(--muted);font-size:13px}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--c)}
-.note{font-size:13px;color:var(--muted);margin-top:12px}
-.tips{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
-.tip-icon{font-size:28px;margin-bottom:10px}
-.palette-grid{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:16px}
-.swatches{display:flex;gap:9px;margin:17px 0}
-.swatch{width:36px;height:36px;border-radius:12px;border:1px solid rgba(100,110,150,.25)}
-.wheel-layout{display:grid;grid-template-columns:minmax(220px,.8fr) 1.2fr;gap:22px;align-items:center}
-#wheel{width:100%;max-width:330px;aspect-ratio:1;display:block;touch-action:none;cursor:crosshair;margin:auto}
-.color-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.color-chip{height:70px;border-radius:15px;border:1px solid var(--line);margin-bottom:9px}
-.code{font:13px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted)}
-.preview{margin-top:17px;padding:20px;border-radius:16px;text-align:center;font-weight:750;border:1px solid var(--line);font-size:20px}
-.formula{font-size:13px;color:var(--muted);margin-top:10px}
-.conclusion{background:linear-gradient(110deg,rgba(77,102,230,.16),rgba(168,105,255,.13));border:1px solid var(--line);border-radius:26px;padding:30px;display:flex;gap:20px;align-items:center}
-footer{padding:35px 0 45px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
-.foot{display:flex;align-items:center;justify-content:space-between;gap:20px}
-.modal-back{position:fixed;inset:0;background:rgba(4,8,24,.62);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
-.modal-back.show{display:flex}
-.modal{width:min(560px,100%);max-height:min(82vh,760px);overflow-y:auto;overscroll-behavior:contain;background:var(--surface2);color:var(--text);border:1px solid var(--line);border-radius:24px;padding:27px;box-shadow:0 25px 90px rgba(0,0,0,.3)}
-html.modal-open,body.modal-open{overflow:hidden!important;overscroll-behavior:none}body.modal-open{padding-right:var(--scrollbar-width,0px)}
-.modal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.close{border:0;background:var(--chip);color:var(--text);border-radius:50%;width:36px;height:36px;font-size:20px}
-@media(max-width:850px){.links{gap:12px}.hero-grid{grid-template-columns:1fr 1fr}.tips{grid-template-columns:1fr 1fr}.palette-grid{grid-template-columns:1fr 1fr}.palette-grid .wheel-card{grid-column:1/-1}}
-@media(max-width:620px){.wrap{width:min(100% - 28px,560px)}.nav{height:66px}.links{display:none}.menu{display:inline-flex}.brand span{display:none}.nav-actions{margin-left:auto}.hero{padding:48px 0 45px}.hero-grid{grid-template-columns:1fr;gap:10px}.hero-art{min-height:210px}.eye{max-width:360px}.section{padding:43px 0}.info-grid,.stats,.wheel-layout{grid-template-columns:1fr}.info-art{height:180px}.tips{grid-template-columns:1fr 1fr;gap:10px}.card{padding:19px;border-radius:20px}.palette-grid{grid-template-columns:1fr}.palette-grid .wheel-card{grid-column:auto}.conclusion{align-items:flex-start;padding:22px}.foot{flex-direction:column;align-items:flex-start}}
-</style>
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<!-- хз что это, но оно что-то делает с размером страницы -->
 
-</head>
+		<meta
+			name="description"
+			content="Справочный материал и рекомендации по использованию цветовой палитры в учебрных целях"
+		/>
+		<!-- короткое описание сайта на предпросмотре -->
+		<meta
+			property="og:title"
+			content="Влияние цвета на восприятие информации"
+		/>
+		<!-- заголовок шэринга -->
+		<meta
+			property="description"
+			content="Справочный материал и рекомендации по использованию цветовой палитры в учебрных целях"
+		/>
+		<!-- описания сайта при шеринге -->
+		<meta property="og:url" content="https://color-and-information" />
+		<!-- ссылка -->
+		<meta property="og:image" content="./images/ico.png" />
+		<!-- изображение в шеринге -->
 
-<body data-theme="light">
-<header>
- <div class="wrap nav">
-  <a class="brand" href="#top" aria-label="Наверх">
-   <svg viewBox="0 0 100 70" role="img" aria-label="Логотип-глаз"><path d="M7 35Q50 -2 93 35Q50 72 7 35Z" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="50" cy="35" r="20" fill="url(#g)"/><circle cx="50" cy="35" r="10" fill="#10152e"/><circle cx="57" cy="27" r="5" fill="white"/><defs><linearGradient id="g"><stop stop-color="#ffbf35"/><stop offset=".3" stop-color="#40d58b"/><stop offset=".6" stop-color="#28baff"/><stop offset="1" stop-color="#b35bff"/></linearGradient></defs></svg>
-   <span>Цвет и восприятие</span>
-  </a>
-  <nav class="links" aria-label="Навигация">
-   <a href="#info">Информация</a><a href="#research">Диаграммы</a><a href="#tips">Советы</a><a href="#examples">Примеры</a><a href="#palette">Палитра</a>
-  </nav>
-  <div class="nav-actions">
-   <button class="theme" id="themeBtn" type="button" aria-label="Переключить тему">☾ Тёмная</button>
-   <button class="pill" id="aboutBtn" type="button">ⓘ О проекте</button>
-   <button class="iconbtn menu" id="menuBtn" type="button" aria-label="Открыть меню">☰</button>
-  </div>
- </div>
-</header>
-<main id="top">
-<section class="hero">
- <div class="wrap hero-grid">
-  <div><h1><span class="rainbow">Цвет</span> и его <span class="rainbow">влияние</span></h1>
-   <p class="lead">Как цвет помогает воспринимать информацию, удерживать внимание и создавать комфортную учебную среду.</p>
-   <button class="primary" id="learnBtn" type="button" aria-expanded="false">Узнать больше <span>→</span></button>
-   <div class="reveal" id="heroReveal">Сочетание цветов играет важную роль в восприятии информации, именно поэтому важно понимать какие цвета лучше комбинировать друг с другом, чтобы учебный процесс стал проще и для учителей, и для учеников.</div>
-  </div>
-  <div class="hero-art" aria-hidden="true">
-   <svg class="eye" viewBox="0 0 520 330"><path d="M35 165Q260 -15 485 165Q260 345 35 165Z" fill="white" stroke="#111a48" stroke-width="10"/><circle cx="260" cy="165" r="105" fill="url(#iris)"/><circle cx="260" cy="165" r="55" fill="#07102c"/><circle cx="286" cy="135" r="15" fill="white"/><path d="M18 65V35H60M460 35h42v30M18 265v30h42m400 0h42v-30" fill="none" stroke="#6474ec" stroke-width="10" stroke-linecap="round"/><path d="M260 4v32M200 20l-15 -20M320 20l15 -20" stroke="#6574ef" stroke-width="9" stroke-linecap="round"/><defs><linearGradient id="iris" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff4d3e"/><stop offset=".2" stop-color="#ffc928"/><stop offset=".4" stop-color="#36d17b"/><stop offset=".65" stop-color="#24b8ff"/><stop offset="1" stop-color="#a44fff"/></linearGradient></defs></svg>
-  </div>
- </div>
-</section>
-<section class="section" id="info"><div class="wrap">
- <div class="section-head"><h2>Основная информация</h2></div>
- <div class="card info-grid"><div><h3>Цвет — часть учебного сообщения</h3><p class="muted">Цвет выделяет важное, помогает группировать материал и задаёт визуальную иерархию. Но избыток ярких оттенков и слабый контраст могут затруднять чтение.</p><p class="muted">Для презентаций, карточек и раздаток выбирайте ограниченную палитру и проверяйте читаемость текста на расстоянии.</p></div>
- <div style="border-radius:18px;min-height:190px;background:linear-gradient(125deg,#ffb52e,#f84c6b,#9d4df0,#168de9,#19b98d);display:grid;place-items:center;color:white;font-size:clamp(25px,4vw,42px);font-weight:850;letter-spacing:-.04em;text-shadow:0 2px 12px #2225">ЦВЕТ → СМЫСЛ</div></div>
-</div></section>
-<section class="section" id="research"><div class="wrap">
- <div class="section-head"><h2>Данные и результаты опроса</h2></div>
- <p class="muted" style="margin-bottom:20px">Личный опрос, 51 ответ. Ниже приведены результаты, видимые на предоставленных скриншотах.</p>
- <div class="stats">
-  <article class="card chartbox"><h3>Какую цветовую тему предпочитают?</h3><div class="bar-chart">
-   <div class="bar"><b>17,6%</b><i style="--h:26%;--c:#3979e8"></i><span>Светлую</span></div>
-   <div class="bar"><b>68,6%</b><i style="--h:100%;--c:#e13e19"></i><span>Тёмную</span></div>
-   <div class="bar"><b>13,7%</b><i style="--h:20%;--c:#f2a900"></i><span>Без разницы</span></div>
-  </div><p class="note">Большинство участников указали предпочтение тёмной теме.</p></article>
-  <article class="card chartbox"><h3>Зависит ли тема от типа задачи?</h3><div class="bar-chart">
-   <div class="bar"><b>17,6%</b><i style="--h:24%;--c:#3979e8"></i><span>Светлая для учёбы</span></div>
-   <div class="bar"><b>72,5%</b><i style="--h:100%;--c:#f0a000"></i><span>Одна тема</span></div>
-   <div class="bar"><b>Остальные</b><i style="--h:14%;--c:#27ad68"></i><span>Другие варианты</span></div>
-  </div><p class="note">72,5% сообщили, что используют одну и ту же тему. Остальные ответы распределены между несколькими вариантами.</p></article>
-  <article class="card chartbox"><h3>Комфортное сочетание фона и текста</h3><div class="bar-chart">
-   <div class="bar"><b>47,1%</b><i style="--h:100%;--c:#3979e8"></i><span>Чёрный на белом</span></div>
-   <div class="bar"><b>47,1%</b><i style="--h:100%;--c:#df3d1c"></i><span>Белый на чёрном</span></div>
-   <div class="bar"><b>5,8%</b><i style="--h:13%;--c:#f2a900"></i><span>Другие</span></div>
-  </div><p class="note">Два классических контрастных варианта получили одинаковую долю ответов.</p></article>
-  <article class="card chartbox"><h3>Усталость глаз при чтении с экрана</h3><div class="bar-chart">
-   <div class="bar"><b>7,8%</b><i style="--h:17%;--c:#3979e8"></i><span>Постоянно</span></div>
-   <div class="bar"><b>15,7%</b><i style="--h:33%;--c:#df3d1c"></i><span>Часто</span></div>
-   <div class="bar"><b>47,1%</b><i style="--h:100%;--c:#f0a000"></i><span>Редко</span></div>
-   <div class="bar"><b>29,4%</b><i style="--h:62%;--c:#22a34a"></i><span>Почти никогда</span></div>
-  </div><p class="note">47,1% испытывают усталость редко; 29,4% — практически никогда.</p></article>
- </div>
- <article class="card" style="margin-top:18px"><h3>Особенности зрения участников</h3><p class="muted">По скриншоту: близорукость или дальнозоркость — 22 ответа (43,1%); астигматизм — 9 (17,6%); особенности цветовосприятия — 0; «ничего нет» — 24 (47,1%). Вопрос допускает несколько ответов, поэтому доли не обязаны складываться в 100%.</p></article>
-</div></section>
-<section class="section" id="tips"><div class="wrap">
- <div class="section-head"><h2>Практические советы учителю</h2></div>
- <div class="tips">
-  <article class="card"><div class="tip-icon">🎯</div><h3>Выделяйте главное</h3><p class="muted">Оставьте один акцентный цвет для ключевых терминов, важных дат и заданий.</p></article>
-  <article class="card"><div class="tip-icon">◐</div><h3>Следите за контрастом</h3><p class="muted">Текст должен отчётливо отделяться от фона. Не полагайтесь только на цвет для передачи смысла.</p></article>
-  <article class="card"><div class="tip-icon">🎨</div><h3>Ограничьте палитру</h3><p class="muted">Используйте несколько согласованных оттенков, а не множество конкурирующих цветов.</p></article>
-  <article class="card"><div class="tip-icon">▣</div><h3>Проверьте экран</h3><p class="muted">Посмотрите на материал с последнего ряда и при освещении, в котором проходит урок.</p></article>
- </div>
-</div></section>
-<section class="section" id="examples"><div class="wrap">
- <div class="section-head"><h2>Примеры для учебных материалов</h2></div>
- <div class="palette-grid">
-  <article class="card"><h3>Для презентаций</h3><p class="muted">Спокойный светлый фон и насыщенный синий для акцентов.</p><div class="swatches"><span class="swatch" style="background:#f7f8fc"></span><span class="swatch" style="background:#18254b"></span><span class="swatch" style="background:#2675d8"></span><span class="swatch" style="background:#36ad8b"></span></div><div class="preview" style="background:#f7f8fc;color:#18254b">Заголовок слайда</div></article>
-  <article class="card"><h3>Для сенсорной доски</h3><p class="muted">Высококонтрастные сочетания — особенно для крупного текста и схем.</p><div class="swatches"><span class="swatch" style="background:#10182c"></span><span class="swatch" style="background:#fff"></span><span class="swatch" style="background:#f4c84a"></span><span class="swatch" style="background:#60c5ef"></span></div><div class="preview" style="background:#10182c;color:#fff">Пример задания</div></article>
-  <article class="card"><h3>Что показал опрос?</h3><p class="muted">По 47,1% участников выбрали чёрный текст на белом фоне и белый текст на чёрном. Это личные предпочтения опрошенных, а не универсальный рейтинг.</p><p class="muted">Проверяйте читаемость в реальных условиях класса.</p></article>
- </div>
-</div></section>
-<section class="section" id="palette"><div class="wrap">
- <div class="section-head"><h2>Интерактивный цветовой круг</h2></div>
- <div class="card wheel-layout">
-  <div><p class="muted">Нажмите на круг или перетащите маркер, чтобы выбрать цвет. Рядом появится его комплементарный оттенок.</p><canvas id="wheel" width="360" height="360" aria-label="Цветовой круг, выберите оттенок"></canvas><p class="note">Цветовой круг — инструмент подбора палитры, а не измеритель доступности.</p></div>
-  <div>
-   <div class="color-pair">
-    <div><div class="color-chip" id="colorA"></div><b>Выбранный цвет</b><div class="code" id="hexA">#2878E8</div><div class="code" id="rgbA">RGB(40, 120, 232)</div></div>
-    <div><div class="color-chip" id="colorB"></div><b>Противоположный</b><div class="code" id="hexB">#E89828</div><div class="code" id="rgbB">RGB(232, 152, 40)</div></div>
-   </div>
-   <div class="preview" id="contrastPreview">Пример текста на фоне</div>
-   <p class="formula" id="contrastInfo">Выбранный цвет используется как фон, комплементарный — как акцент. Для длинного текста лучше выбрать нейтральную основу и проверить контраст.</p>
-   <button class="btn-outline" id="swapBtn" type="button">Поменять цвета местами</button>
-  </div>
- </div>
-</div></section>
-<section class="section"><div class="wrap"><div class="conclusion"><div style="font-size:34px">✦</div><div><h2>Вывод</h2><p class="muted" style="margin:8px 0 0">Результаты опроса показывают разнообразие предпочтений: большинство респондентов предпочитает тёмную тему, но в вопросе о комфортном сочетании почти поровну выбраны чёрный текст на белом и белый текст на чёрном. Поэтому учителю стоит учитывать условия показа, проверять контраст и давать цвету понятную функцию — помогать ориентироваться в материале, а не отвлекать от него.</p></div></div></div></section>
-</main>
-<footer><div class="wrap foot"><div class="brand"><svg viewBox="0 0 100 70" aria-hidden="true"><path d="M7 35Q50 -2 93 35Q50 72 7 35Z" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="50" cy="35" r="20" fill="#38baf2"/><circle cx="50" cy="35" r="10" fill="#111a48"/></svg><span>Цвет и восприятие</span></div><span>Учебный проект · Влияние цвета на восприятие информации</span><a href="https://github.com/ВАШ_НИК/ВАШ_РЕПОЗИТОРИЙ" target="_blank" rel="noopener">GitHub ↗ <small>(замените ссылку)</small></a></div></footer>
-<div class="modal-back" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><div class="modal-top"><h2 id="modalTitle">О проекте</h2><button class="close" id="closeModal" aria-label="Закрыть">×</button></div><p>Цель проекта — показать учителям, как осознанно использовать цвет в презентациях, раздаточных материалах и на сенсорных досках, чтобы поддерживать понятную структуру и читаемость учебной информации.</p><h3>Источники и основа</h3><ul><li>Личный опрос — 51 ответ (на странице представлены сводные диаграммы и выводы).</li><li><a href="https://habr.com/" target="_blank" rel="noopener">Хабр (habr.com)</a> — дополнительные материалы о цифровом дизайне и интерфейсах.</li><li><a href="https://cyberleninka.ru/" target="_blank" rel="noopener">КиберЛенинка</a> — научные публикации по теме цвета и восприятия.</li><li>Теоретический контекст: Иоханнес Иттен, «Искусство цвета»; Ева Хеллер, «Психология цвета».</li></ul><p class="note">Внешние источники указаны как направления для дальнейшего изучения; конкретные утверждения на странице не приписываются им без отдельной библиографической проверки.</p></div></div>
-<script>
-const body=document.body,themeBtn=document.getElementById('themeBtn');
-themeBtn.addEventListener('click',()=>{const dark=body.dataset.theme!=='dark';body.dataset.theme=dark?'dark':'light';themeBtn.textContent=dark?'☀ Светлая':'☾ Тёмная';});
-document.getElementById('learnBtn').addEventListener('click',e=>{const box=document.getElementById('heroReveal');box.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',box.classList.contains('open'));});
-const modal=document.getElementById('modal');
-const aboutBtn=document.getElementById('aboutBtn'),closeModal=document.getElementById('closeModal');
-let modalWasOpen=false;
-function openModal(){
-  const scrollbarWidth=window.innerWidth-document.documentElement.clientWidth;
-  document.documentElement.style.setProperty('--scrollbar-width',scrollbarWidth+'px');
-  document.documentElement.classList.add('modal-open');
-  document.body.classList.add('modal-open');
-  modal.classList.add('show');
-  closeModal.focus();
-}
-function closeAboutModal(){
-  modal.classList.remove('show');
-  document.documentElement.classList.remove('modal-open');
-  document.body.classList.remove('modal-open');
-  document.documentElement.style.removeProperty('--scrollbar-width');
-  aboutBtn.focus();
-}
-aboutBtn.addEventListener('click',openModal);
-closeModal.addEventListener('click',closeAboutModal);
-modal.addEventListener('click',e=>{if(e.target===modal)closeAboutModal()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('show'))closeAboutModal()});
-document.getElementById('menuBtn').addEventListener('click',()=>{const nav=document.querySelector('.links');nav.style.display=nav.style.display==='flex'?'none':'flex';nav.style.flexDirection='column';nav.style.position='absolute';nav.style.top='65px';nav.style.right='14px';nav.style.padding='18px';nav.style.border='1px solid var(--line)';nav.style.borderRadius='16px';nav.style.background='var(--surface2)';});
-document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>{if(innerWidth<=620)document.querySelector('.links').style.display='none'}));
+		<link rel="icon" href="./images/ico.png" sizes="any" />
+		<!-- иконка сайта для старых браузеров -->
+		<link rel="apple-touch-icon" href="./images/icoCircle.png" />
+		<!-- иконка как у приложения -->
 
-// Interactive hue wheel: responsive canvas, pointer/touch selection, live complementary color.
-const canvas=document.getElementById('wheel');
-const ctx=canvas.getContext('2d');
-let hue=215,swapped=false,dragging=false;
-const SIZE=360,CENTER=180,OUTER=158,INNER=112;
-function hslHex(h,s=78,l=48){
-  const a=s*Math.min(l,100-l)/100;
-  const f=n=>{const k=(n+h/30)%12;return l/100-a*Math.max(-1,Math.min(k-3,9-k,1));};
-  return '#'+[f(0),f(8),f(4)].map(v=>Math.round(255*v).toString(16).padStart(2,'0')).join('').toUpperCase();
-}
-function rgb(hex){return hex.match(/[A-Fa-f0-9]{2}/g).map(v=>parseInt(v,16));}
-function luminance(c){const a=c.map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;});return .2126*a[0]+.7152*a[1]+.0722*a[2];}
-function drawWheel(){
-  const dpr=Math.max(1,window.devicePixelRatio||1);
-  const rect=canvas.getBoundingClientRect();
-  const cssSize=Math.max(180,Math.min(rect.width||330,420));
-  canvas.width=Math.round(cssSize*dpr);canvas.height=Math.round(cssSize*dpr);
-  ctx.setTransform(canvas.width/SIZE,0,0,canvas.height/SIZE,0,0);
-  ctx.clearRect(0,0,SIZE,SIZE);
-  for(let a=0;a<360;a+=1){
-    ctx.beginPath();ctx.moveTo(CENTER,CENTER);
-    ctx.arc(CENTER,CENTER,OUTER,(a-90)*Math.PI/180,(a+1.4-90)*Math.PI/180);
-    ctx.closePath();ctx.fillStyle=`hsl(${a},88%,54%)`;ctx.fill();
-  }
-  ctx.beginPath();ctx.arc(CENTER,CENTER,INNER,0,Math.PI*2);
-  ctx.fillStyle=getComputedStyle(body).getPropertyValue('--surface2').trim()||'#fff';ctx.fill();
-  ctx.beginPath();ctx.arc(CENTER,CENTER,INNER-2,0,Math.PI*2);
-  ctx.strokeStyle=getComputedStyle(body).getPropertyValue('--line').trim()||'#ddd';ctx.lineWidth=2;ctx.stroke();
-  const angle=(hue-90)*Math.PI/180,x=CENTER+Math.cos(angle)*((OUTER+INNER)/2),y=CENTER+Math.sin(angle)*((OUTER+INNER)/2);
-  ctx.beginPath();ctx.arc(x,y,12,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.lineWidth=4;ctx.strokeStyle='#18234b';ctx.stroke();
-}
-function update(){
-  const h1=hslHex(hue),h2=hslHex((hue+180)%360),a=swapped?h2:h1,b=swapped?h1:h2;
-  const ra=rgb(a),rb=rgb(b);
-  document.getElementById('colorA').style.backgroundColor=a;
-  document.getElementById('colorB').style.backgroundColor=b;
-  document.getElementById('hexA').textContent=a;document.getElementById('hexB').textContent=b;
-  document.getElementById('rgbA').textContent=`RGB(${ra.join(', ')})`;
-  document.getElementById('rgbB').textContent=`RGB(${rb.join(', ')})`;
-  const bg=a,fg=luminance(ra)<.35?'#FFFFFF':'#111827';
-  const preview=document.getElementById('contrastPreview');
-  preview.style.backgroundColor=bg;preview.style.color=fg;
-  preview.textContent='Пример текста на фоне';
-  const L1=luminance(rgb(bg)),L2=luminance(rgb(fg)),ratio=(Math.max(L1,L2)+.05)/(Math.min(L1,L2)+.05);
-  document.getElementById('contrastInfo').textContent=`Контраст выбранного фона и текста: ${ratio.toFixed(2)}:1. Ориентир WCAG AA для обычного текста — не менее 4,5:1. Комплементарный оттенок можно использовать как акцент.`;
-  drawWheel();
-}
-function selectHue(e){
-  const rect=canvas.getBoundingClientRect();
-  const x=(e.clientX-rect.left)/rect.width*SIZE-CENTER;
-  const y=(e.clientY-rect.top)/rect.height*SIZE-CENTER;
-  if(Math.hypot(x,y)<INNER-8)return;
-  hue=(Math.atan2(y,x)*180/Math.PI+90+360)%360;update();
-}
-canvas.addEventListener('pointerdown',e=>{dragging=true;canvas.setPointerCapture(e.pointerId);selectHue(e);});
-canvas.addEventListener('pointermove',e=>{if(dragging)selectHue(e);});
-canvas.addEventListener('pointerup',()=>{dragging=false;});
-canvas.addEventListener('pointercancel',()=>{dragging=false;});
-window.addEventListener('resize',drawWheel);
-document.getElementById('swapBtn').addEventListener('click',()=>{swapped=!swapped;update()});
-update();
-</script>
-</body></html>
+		<link rel="stylesheet" href="./CSS-files/global.css"/>
+		<link rel="stylesheet" href="./CSS-files/header.css"/>
+		<link rel="stylesheet" href="./CSS-files/main.css"/>
+		<link rel="stylesheet" href="./CSS-files/modal.css"/>
+		<link rel="stylesheet" href="./CSS-files/roots.css"/>
+	</head>
+
+	<body>
+		<svg xmlns="http://www.w3.org/2000/svg" class="icons visually-hidden">
+			<symbol id="moon" viewBox="0 0 24 24">
+				<path d="M21 13A9.1 9.1 0 0 1 11 3a9 9 0 1 0 10 10Z" />
+			</symbol>
+			<symbol id="sun" viewBox="0 0 24 24">
+				<circle cx="12" cy="12" r="4" />
+				<path
+					d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"
+				/>
+			</symbol>
+			<symbol id="info" viewBox="0 0 24 24">
+				<circle cx="12" cy="12" r="9.25" />
+				<path d="M12 11v5m0-9v.15" stroke-width="2.3" />
+			</symbol>
+			<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+			<symbol id="close" viewBox="0 0 24 24">
+				<path d="m6 6 12 12M6 18 18 6" />
+			</symbol>
+			<symbol id="bars" viewBox="0 0 24 24">
+				<path d="M3 6h18M3 12h18M3 18h18" />
+			</symbol>
+			<symbol id="cap" viewBox="0 0 24 24">
+				<path d="m1 9 11-5 11 5-11 5Zm4 2v5q7 6 14 0v-5m3-1v6" />
+			</symbol>
+			<symbol id="palette" viewBox="0 0 24 24">
+				<path
+					d="M13 21c-6 1-11-3.5-11-9a10 10 0 0 1 20 0c0 3-2 4-5 4h-2c-2 0 1 4-2 5Z"
+				/>
+				<g stroke-width="3"><path d="M6.5 12v.1M9 7.5v.1m5-1v.1m3.7 4v.1" /></g>
+			</symbol>
+			<symbol id="copy" viewBox="0 0 24 24">
+				<rect x="8" y="8" width="13" height="13" rx="3" />
+				<path d="M15 5a2 2 0 0 0-2-2H6a3 3 0 0 0-3 3v7a2 2 0 0 0 2 2" />
+			</symbol>
+			<symbol id="upload" viewBox="0 0 24 24">
+				<rect x="3" y="3" width="18" height="18" rx="3" />
+				<path d="m4 18 5-5 3 3 4-5 5 6" />
+				<circle cx="8.5" cy="8.5" r="1.5" />
+			</symbol>
+			<symbol id="check" viewBox="0 0 24 24">
+				<path d="m4 12 5 5L20 6" />
+			</symbol>
+		</svg>
+
+		<header id="header">
+			<div class="header">
+				<a id="to-top" class="logo-link" href="#">
+					<img
+						class="image_logo"
+						src="./images/ico.png"
+						alt="Минималистичный радужный глаз"
+					/>
+				</a>
+				<nav class="navigation">
+					<li class="nav_list">
+						<ul>
+							<a href="#stats">Диаграммы</a>
+						</ul>
+						<ul>
+							<a href="#how-better">Советы</a>
+						</ul>
+						<ul>
+							<a href="">Примеры</a>
+						</ul>
+					</li>
+				</nav>
+				<div class="buttons-block">
+					<button class="button button-theme" type="button">
+						<svg class="icon">
+							<use href="#moon" />
+						</svg>
+					</button>
+					<button class="button button-about" type="button">
+						<span>ⓘ</span> О проекте
+					</button>
+					<button class="button nav-button" type="button">
+						<svg class="icon">
+							<use href="#bars" />
+						</svg>
+					</button>
+				</div>
+			</div>
+		</header>
+
+		<main class="main">
+			<section class="main-block block">
+				<h1 class="main-title">
+					<p class="rainbow-text">Цвет</p>
+					и его<br />
+					<p class="rainbow-text">влияние</p>
+				</h1>
+				<img src="./images/ico.png" alt="Минималистичный радужный глаз" />
+				<div class="information">
+					<p class="text-info text">
+						Как цвет помогает воспринимать информацию, удерживать внимание и
+						создавать комфортную учебную среду.
+					</p>
+					<button
+						id="show-more_button"
+						class="button show-more_button"
+						type="button"
+					>
+						подробнее
+					</button>
+				</div>
+				<div class="more-information block visually-hidden">
+					Сочетание цветов играет важную роль в восприятии информации, именно
+					поэтому важно понимать какие цвета лучше комбинировать друг с другом,
+					чтобы учебный процесс стал проще и для учителей, и для учеников.
+				</div>
+			</section>
+
+			<section class="main-info">
+				<div class="title-card-block">
+					<h2 class="card-title">Основная информация</h2>
+				</div>
+				<div class="main-info-block block">
+					<div class="main-info-text">
+						<h3 class="title">Цвет - часть учебного сообщения</h3>
+						<p class="text">
+							Цвет выделяет важное, помогает группировать материал и задаёт
+							визуальную иерархию. Но избыток ярких оттенков и слабый контраст
+							могут затруднять чтение.
+						</p>
+						<p class="text">
+							Для презентаций, карточек и раздаток выбирайте ограниченную
+							палитру и проверяйте читаемость текста на расстоянии.
+						</p>
+					</div>
+					<div
+						class="main-info-img"
+						style="
+							border-radius: 18px;
+							min-height: 190px;
+							background: linear-gradient(
+								125deg,
+								#ffb52e,
+								#f84c6b,
+								#9d4df0,
+								#168de9,
+								#19b98d
+							);
+							display: grid;
+							place-items: center;
+							color: white;
+							font-size: clamp(25px, 4vw, 42px);
+							font-weight: 850;
+							letter-spacing: -0.04em;
+							text-shadow: 0 2px 12px #2225;
+						"
+					>
+						ЦВЕТ → СМЫСЛ
+					</div>
+				</div>
+			</section>
+
+			<section id="stats" class="scroll stats-section">
+				<div class="title-card-block">
+					<h2 class="card-title">Данные и результаты опроса</h2>
+				</div>
+				<div class="stats">
+					<article class="block chartbox">
+						<h3>Какую цветовую тему предпочитают</h3>
+						<div class="bar-chart">
+							<div class="bar">
+								<b>17,6%</b><i style="--h: 26%; --c: #3979e8"></i
+								><span>Светлую</span>
+							</div>
+							<div class="bar">
+								<b>68,6%</b><i style="--h: 100%; --c: #e13e19"></i
+								><span>Тёмную</span>
+							</div>
+							<div class="bar">
+								<b>13,7%</b><i style="--h: 20%; --c: #f2a900"></i
+								><span>Без разницы</span>
+							</div>
+						</div>
+						<p class="note">
+							Большинство участников указали предпочтение тёмной теме.
+						</p>
+					</article>
+					<article class="block chartbox">
+						<h3>Зависит ли тема от типа задачи?</h3>
+						<div class="bar-chart">
+							<div class="bar">
+								<b>17,6%</b><i style="--h: 24%; --c: #3979e8"></i
+								><span>Светлая для учёбы</span>
+							</div>
+							<div class="bar">
+								<b>72,5%</b><i style="--h: 100%; --c: #f0a000"></i
+								><span>Одна тема</span>
+							</div>
+							<div class="bar">
+								<b>9,9%</b><i style="--h: 14%; --c: #27ad68"></i
+								><span>Другие варианты</span>
+							</div>
+						</div>
+						<p class="note">
+							72,5% сообщили, что используют одну и ту же тему. Остальные ответы
+							распределены между несколькими вариантами.
+						</p>
+					</article>
+					<article class="block chartbox">
+						<h3>Комфортное сочетание фона и текста</h3>
+						<div class="bar-chart">
+							<div class="bar">
+								<b>47,1%</b><i style="--h: 100%; --c: #3979e8"></i
+								><span>Чёрный на белом</span>
+							</div>
+							<div class="bar">
+								<b>47,1%</b><i style="--h: 100%; --c: #df3d1c"></i
+								><span>Белый на чёрном</span>
+							</div>
+							<div class="bar">
+								<b>5,8%</b><i style="--h: 13%; --c: #f2a900"></i
+								><span>Другие</span>
+							</div>
+						</div>
+						<p class="note">
+							В долгосрочной перспективе голоса разделились поровну..
+						</p>
+					</article>
+					<article class="block chartbox">
+						<h3>Усталость глаз при чтении с экрана более 30 минут</h3>
+						<div class="bar-chart">
+							<div class="bar">
+								<b>7,8%</b><i style="--h: 17%; --c: #3979e8"></i
+								><span>Постоянно</span>
+							</div>
+							<div class="bar">
+								<b>15,7%</b><i style="--h: 33%; --c: #df3d1c"></i
+								><span>Часто</span>
+							</div>
+							<div class="bar">
+								<b>47,1%</b><i style="--h: 100%; --c: #f0a000"></i
+								><span>Редко</span>
+							</div>
+							<div class="bar">
+								<b>29,4%</b><i style="--h: 62%; --c: #22a34a"></i
+								><span>Почти никогда</span>
+							</div>
+						</div>
+						<p class="note">
+							Меньше 1/3 не испытывают усталости глаз при долгом чтении с
+							экрана.
+						</p>
+					</article>
+				</div>
+			</section>
+
+			<section id="how-better" class="scroll how-better-section">
+				<div class="title-card-block">
+					<h2 class="card-title">Практические советы</h2>
+				</div>
+				<div class="how-better-block">
+					<article class="block how-better">
+						<div class="block style example">ГЛАВНОЕ</div>
+						<h3>Выделяйте главное</h3>
+						<p class="note">
+							Оставьте один акцентный цвет для ключевых терминов, важных дат и
+							заданий.
+						</p>
+					</article>
+					<article class="block how-better">
+						<div class="block contrasting example">КОНТРАСТ</div>
+						<h3>Следите за контрастом</h3>
+						<p class="note">
+							Текст должен отчётливо отделяться от фона. Не полагайтесь только
+							на цвет для передачи смысла.
+						</p>
+					</article>
+					<article class="block how-better">
+						<div class="block colors example">
+							<div class="block color1"></div>
+							<div class="block color2"></div>
+							<div class="block color3"></div>
+						</div>
+						<h3>Ограничьте палитру</h3>
+						<p class="note">
+							Используйте несколько согласованных оттенков, а не множество
+							конкурирующих цветов.
+						</p>
+					</article>
+					<article class="block how-better">
+						<div class="block example">🖥️ 👀</div>
+						<h3>Проверьте экран</h3>
+						<p class="note">
+							Посмотрите на материал с последнего ряда и при освещении, в
+							котором проходит урок.
+						</p>
+					</article>
+				</div>
+			</section>
+
+			<!-- Подбор противоположного тона и реальная проверка контраста -->
+			<section class="wrap lab block" id="wheel" aria-labelledby="lab-title">
+				<div class="lab-intro">
+					<span class="eyebrow"><svg class="icon"><use href="#palette"/></svg>Интерактив</span>
+					<h2 class="title-card-block">Цветовой круг</h2>
+					<p>Выберите цвет на круге или перетащите маркер. Второй маркер покажет противоположный оттенок.</p>
+				</div>
+				<div class="picker">
+					<div id="disc" role="slider" aria-label="Цветовой тон" aria-valuemin="0" aria-valuemax="359" aria-valuenow="230" aria-describedby="keys" tabindex="0">
+						<canvas width="840" height="840" aria-hidden="true"></canvas>
+						<div class="axis"></div><i id="point-a"></i><i id="point-b"></i>
+					</div>
+					<label class="lightness">Яркость <input id="brightness" type="range" min="0" max="100" value="96"><output for="brightness" id="value">96%</output></label>
+				</div>
+				<div class="results">
+					<div class="pair">
+						<button class="sample button block" id="base" data-copy=""><i></i><span>Основной<strong></strong><small class="note"></small></span><svg class="icon"><use href="#copy"/></svg></button>
+						<button class="sample button block" id="opposite" data-copy=""><i></i><span>Комплементарный<strong></strong><small class="note"></small></span><svg class="icon"><use href="#copy"/></svg></button>
+					</div>
+					<div class="test">
+						<div id="example" aria-hidden="true">Текст на слайде</div>
+						<div aria-live="polite" aria-atomic="true"><strong id="ratio"></strong><p id="verdict"></p></div>
+					</div>
+					<button class="inline button" id="fix" aria-pressed="false">Подобрать читаемый текст</button>
+				</div>
+			</section>
+		</main>
+
+		<!-- подвал -->
+		<footer></footer>
+
+		<!-- диалоги(модальные окна) -->
+		<dialog id="about" class="modal block">
+			<button class="button close">
+				<svg class="icon">
+					<use href="#close"/>
+				</svg>
+			</button>
+			<h2 id="about-title" class="about-title">О программе</h2>
+			<p class="note modal-text">
+				«Цвет и его влияние» помогает учителю подобрать фон, шрифт и цветовые
+				акценты для урока. Проверьте сочетание на экране, затем оцените его
+				вместе с классом.
+			</p>
+			<h3>Как работает круг</h3>
+			<p class="note modal-text">
+				Блок с палитрой цветов был сделан при помощи ИИ, ниже то, как он работает:
+
+				<p class="note modal-text">
+					Круг использует модель HSV. Противоположный тон отличается на 180°.
+					Насыщенность и яркость сохраняются. Контраст текста проверяется отдельно
+					по относительной яркости цветов.
+				</p>
+			</p>
+			<h3>Источники</h3>
+			<ul>
+				<li>
+					<a
+						href="https://forms.gle/wZTYGeUqatBDLjfaA"
+						target="_blank"
+						rel="noopener noreferrer"
+						>Личный опрос</a
+					>
+				</li>
+				<li>
+					<a
+						href="https://habr.com/ru/articles/729208/"
+						target="_blank"
+						rel="noopener noreferrer"
+						>Хабр · Интерфейс доступный каждому</a
+					>
+				</li>
+				<li>
+					<a
+						href="https://cyberleninka.ru/article/n/vizualnaya-podderzhka-lektsiy-po-estestvennonauchnym-distsiplinam"
+						target="_blank"
+						rel="noopener noreferrer"
+						>КиберЛенинка · Визуальная поддержка лекций по естественнонаучным
+						дисциплинам</a
+					>
+				</li>
+				<li>
+					<a
+						href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
+						target="_blank"
+						rel="noopener noreferrer"
+						>W3C · Минимальный контраст по WCAG 2.2</a
+					>
+				</li>
+				<li>
+					<a
+						href="https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html"
+						target="_blank"
+						rel="noopener noreferrer"
+						>W3C · Использование цвета</a
+					>
+				</li>
+			</ul>
+		</dialog>
+
+		<!-- скрипты -->
+		<script src="./JS-files/color-wheel.js"></script>
+		<script src="./JS-files/main.js"></script>
+	</body>
+</html>
